@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>易经占卜</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- Screen: Method Selection -->
+  <div id="screen-method" class="screen active">
+    <div class="screen-inner">
+      <header class="app-header">
+        <h1 class="app-title">易 经 占 卜</h1>
+        <p class="app-subtitle">择一法而起卦，观万象以明心</p>
+      </header>
+      <div class="method-cards">
+        <button class="method-card" data-method="coin">
+          <span class="method-icon">🪙</span>
+          <span class="method-name">金钱卦</span>
+          <span class="method-desc">三枚铜钱，抛掷六次<br>由下而上，逐爻成卦</span>
+        </button>
+        <button class="method-card" data-method="plum">
+          <span class="method-icon">🌸</span>
+          <span class="method-name">梅花易数</span>
+          <span class="method-desc">以数起卦，灵动快捷<br>即占即解，妙趣天然</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen: Coin Toss -->
+  <div id="screen-coin" class="screen">
+    <div class="screen-inner">
+      <header class="screen-header">
+        <button class="btn-back" data-goto="method">← 返回</button>
+        <h2>金钱卦</h2>
+      </header>
+      <div class="toss-progress" id="toss-progress">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <p class="toss-hint" id="toss-hint">点击抛掷硬币，共六次</p>
+      <div class="coin-stage" id="coin-stage">
+        <div class="coin" id="coin1"><span class="coin-face">?</span></div>
+        <div class="coin" id="coin2"><span class="coin-face">?</span></div>
+        <div class="coin" id="coin3"><span class="coin-face">?</span></div>
+      </div>
+      <button class="btn-primary btn-toss" id="btn-toss">抛硬币</button>
+      <div class="toss-result" id="toss-result" style="display:none">
+        <span class="result-label"></span>
+        <span class="result-type"></span>
+      </div>
+      <div class="hexagram-preview" id="hexagram-preview"></div>
+      <button class="btn-primary btn-view-result" id="btn-view-result" style="display:none">查看结果</button>
+    </div>
+  </div>
+
+  <!-- Screen: Plum Blossom -->
+  <div id="screen-plum" class="screen">
+    <div class="screen-inner">
+      <header class="screen-header">
+        <button class="btn-back" data-goto="method">← 返回</button>
+        <h2>梅花易数</h2>
+      </header>
+      <div class="plum-mode">
+        <label class="radio-card">
+          <input type="radio" name="plum-mode" value="date" checked>
+          <span class="radio-label">以当前时间起卦</span>
+          <span class="radio-desc">用地支年月日时推算</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="plum-mode" value="numbers">
+          <span class="radio-label">手动输入数字</span>
+          <span class="radio-desc">自选数字，灵机一动</span>
+        </label>
+      </div>
+      <div class="plum-numbers" id="plum-numbers" style="display:none">
+        <div class="input-group">
+          <label>第一个数</label>
+          <input type="number" id="plum-num1" placeholder="任意数字" min="1">
+        </div>
+        <div class="input-group">
+          <label>第二个数</label>
+          <input type="number" id="plum-num2" placeholder="任意数字" min="1">
+        </div>
+        <div class="input-group">
+          <label>第三个数 <span class="optional">(可选)</span></label>
+          <input type="number" id="plum-num3" placeholder="可选" min="1">
+        </div>
+      </div>
+      <button class="btn-primary" id="btn-plum-cast">起 卦</button>
+      <div id="plum-error" class="error-msg" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Screen: Result -->
+  <div id="screen-result" class="screen">
+    <div class="screen-inner">
+      <header class="screen-header">
+        <button class="btn-back" data-goto="method">← 返回首页</button>
+        <h2 id="result-method-label"></h2>
+      </header>
+      <div id="result-content"></div>
+      <button class="btn-primary btn-again" id="btn-again">再占一次</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/trigrams.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

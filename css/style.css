@@ -1,0 +1,549 @@
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'STKaiti', 'KaiTi', '楷体', 'Noto Serif SC', 'SimSun', 'STSong', serif;
+  background: #f5f0e8;
+  color: #2c1810;
+  min-height: 100vh;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  min-height: 100vh;
+}
+
+/* === Screen Visibility === */
+.screen { display: none; }
+.screen.active { display: block; }
+
+.screen-inner {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === Header === */
+.app-header {
+  text-align: center;
+  padding: 48px 0 36px;
+}
+
+.app-title {
+  font-size: 2.4em;
+  letter-spacing: 0.3em;
+  color: #2c1810;
+  font-weight: normal;
+  margin-bottom: 6px;
+}
+
+.app-subtitle {
+  font-size: 0.95em;
+  color: #8b7355;
+  letter-spacing: 0.1em;
+}
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0d5c5;
+}
+
+.screen-header h2 {
+  font-size: 1.3em;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+}
+
+/* === Buttons === */
+.btn-back {
+  background: none;
+  border: 1px solid #c4b89e;
+  color: #6b5c4b;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9em;
+  transition: all 0.2s;
+}
+
+.btn-back:hover {
+  background: #e8ddd0;
+  color: #2c1810;
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  padding: 14px 0;
+  font-family: inherit;
+  font-size: 1.15em;
+  letter-spacing: 0.15em;
+  background: #c43b3b;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: #a83232;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* === Method Cards === */
+.method-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.method-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px;
+  background: #faf6ef;
+  border: 1px solid #e0d5c5;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #2c1810;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.method-card:hover {
+  border-color: #c43b3b;
+  box-shadow: 0 4px 16px rgba(196, 59, 59, 0.12);
+  transform: translateY(-2px);
+}
+
+.method-icon {
+  font-size: 2.4em;
+}
+
+.method-name {
+  font-size: 1.3em;
+  letter-spacing: 0.1em;
+}
+
+.method-desc {
+  font-size: 0.85em;
+  color: #8b7355;
+  line-height: 1.7;
+}
+
+/* === Coin Toss Screen === */
+.toss-progress {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.toss-progress .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d5ccc0;
+  transition: background 0.3s;
+}
+
+.toss-progress .dot.active {
+  background: #c43b3b;
+}
+
+.toss-progress .dot.done {
+  background: #2c1810;
+}
+
+.toss-hint {
+  text-align: center;
+  color: #8b7355;
+  font-size: 0.95em;
+  margin-bottom: 24px;
+}
+
+/* Coin Stage */
+.coin-stage {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  perspective: 400px;
+}
+
+.coin {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8c860, #d4a830);
+  border: 3px solid #b8860b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15), inset 0 1px 2px rgba(255,255,255,0.4);
+  transition: transform 0.3s;
+}
+
+.coin.animating {
+  animation: coinFlip 0.8s ease-out;
+}
+
+.coin.heads {
+  background: linear-gradient(135deg, #e8c860, #d4a830);
+}
+
+.coin.tails {
+  background: linear-gradient(135deg, #c0b8a0, #a89880);
+  border-color: #8b8068;
+}
+
+.coin-face {
+  font-size: 1.4em;
+  color: #5c3d0e;
+  font-weight: bold;
+}
+
+@keyframes coinFlip {
+  0%   { transform: rotateY(0deg) scale(1); }
+  30%  { transform: rotateY(360deg) scale(1.15); }
+  60%  { transform: rotateY(720deg) scale(1.05); }
+  100% { transform: rotateY(1080deg) scale(1); }
+}
+
+/* Toss Result */
+.toss-result {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 12px;
+  background: #faf6ef;
+  border-radius: 8px;
+  border: 1px solid #e0d5c5;
+}
+
+.toss-result .result-label {
+  color: #8b7355;
+  margin-right: 8px;
+}
+
+.toss-result .result-type {
+  font-size: 1.1em;
+  letter-spacing: 0.1em;
+}
+
+.toss-result .result-type.changing-line {
+  color: #c43b3b;
+}
+
+/* Hexagram Preview (building during toss) */
+.hexagram-preview {
+  margin: 20px auto;
+  max-width: 260px;
+}
+
+/* === Hexagram Visual === */
+.hexagram {
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.hexagram-container {
+  margin: 16px 0;
+}
+
+.line-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.line-label {
+  font-size: 0.85em;
+  color: #8b7355;
+  min-width: 36px;
+  text-align: right;
+}
+
+.line {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: 16px;
+}
+
+.line .bar {
+  height: 6px;
+  background: #2c1810;
+  border-radius: 2px;
+}
+
+.line.yang .bar {
+  width: 100%;
+}
+
+.line.yin .bar {
+  display: inline-block;
+  width: 42%;
+}
+
+.line.yin .bar-left {
+  margin-right: 16%;
+}
+
+/* Changing line marker */
+.line.changing .bar {
+  background: #c43b3b;
+}
+
+.change-marker {
+  position: absolute;
+  right: -28px;
+  font-size: 1em;
+  color: #c43b3b;
+  font-weight: bold;
+}
+
+/* Mini trigram lines */
+.trigram-display {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+}
+
+.trigram-label {
+  font-size: 0.8em;
+  color: #8b7355;
+  margin-bottom: 4px;
+}
+
+.trigram-lines .line.mini {
+  min-height: auto;
+  width: 48px;
+}
+
+.trigram-lines .line.mini .bar {
+  height: 4px;
+}
+
+/* === Plum Blossom Screen === */
+.plum-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.radio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
+  background: #faf6ef;
+  border: 1px solid #e0d5c5;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.radio-card:has(input:checked) {
+  border-color: #c43b3b;
+  background: #fdf5f5;
+}
+
+.radio-card input[type="radio"] {
+  display: none;
+}
+
+.radio-label {
+  font-size: 1.05em;
+  letter-spacing: 0.05em;
+}
+
+.radio-desc {
+  font-size: 0.8em;
+  color: #8b7355;
+}
+
+.plum-numbers {
+  margin-bottom: 24px;
+}
+
+.input-group {
+  margin-bottom: 14px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9em;
+  color: #6b5c4b;
+  margin-bottom: 4px;
+}
+
+.input-group .optional {
+  font-size: 0.85em;
+  color: #b0a090;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 1em;
+  border: 1px solid #d5ccc0;
+  border-radius: 6px;
+  background: #faf6ef;
+  color: #2c1810;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #c43b3b;
+}
+
+/* === Result Screen === */
+.result-section {
+  margin-bottom: 32px;
+  padding: 24px 20px;
+  background: #faf6ef;
+  border-radius: 10px;
+  border: 1px solid #e0d5c5;
+}
+
+.section-title {
+  font-size: 1.15em;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #6b5c4b;
+  border-bottom: 1px solid #e0d5c5;
+  padding-bottom: 10px;
+}
+
+.hexagram-name {
+  text-align: center;
+  font-size: 1.6em;
+  letter-spacing: 0.25em;
+  margin-bottom: 8px;
+  color: #2c1810;
+}
+
+.judgment-text {
+  font-size: 0.95em;
+  color: #5c4a3a;
+  line-height: 1.9;
+  margin-top: 12px;
+  text-indent: 1em;
+}
+
+.subsection-title {
+  font-weight: normal;
+  font-size: 1em;
+  color: #c43b3b;
+  margin: 16px 0 8px;
+  letter-spacing: 0.08em;
+}
+
+.yao-text {
+  font-size: 0.9em;
+  color: #5c4a3a;
+  padding: 4px 0;
+  padding-left: 12px;
+  border-left: 2px solid #e0d5c5;
+  margin: 6px 0;
+}
+
+.yao-text.changing-line {
+  border-left-color: #c43b3b;
+}
+
+.yao-text strong {
+  color: #2c1810;
+  margin-right: 6px;
+}
+
+.calc-line {
+  font-size: 0.9em;
+  color: #6b5c4b;
+  padding: 3px 0;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.interpretation-text {
+  font-size: 0.95em;
+  color: #5c4a3a;
+  line-height: 1.9;
+  text-indent: 1em;
+}
+
+.advice-text {
+  font-size: 1em;
+  color: #2c1810;
+  line-height: 1.9;
+  padding: 12px 16px;
+  background: #fffbf0;
+  border-radius: 6px;
+  border-left: 3px solid #b8860b;
+}
+
+.btn-again {
+  margin-top: 12px;
+  margin-bottom: 40px;
+}
+
+/* === Error === */
+.error-msg {
+  text-align: center;
+  color: #c43b3b;
+  font-size: 0.9em;
+  padding: 12px;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  #app {
+    padding: 16px 14px 40px;
+  }
+
+  .app-title {
+    font-size: 1.8em;
+  }
+
+  .coin {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hexagram {
+    max-width: 220px;
+  }
+
+  .result-section {
+    padding: 18px 14px;
+  }
+}
